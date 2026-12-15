@@ -210,9 +210,78 @@ function initScrollReveal() {
     sections.forEach((section) => observer.observe(section));
 }
 
+// Video embeds: Brew Guides page. Each .video-embed starts as a plain
+// placeholder; if it has a real data-video-id, swap it for a
+// privacy-enhanced (youtube-nocookie.com), lazy-loaded iframe.
+// Containers left without an ID just keep showing the placeholder.
+function initVideoEmbeds() {
+    const containers = document.querySelectorAll('.video-embed');
+
+    containers.forEach((container) => {
+        const videoId = container.dataset.videoId;
+        if (!videoId) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+        iframe.title = container.dataset.videoTitle || 'Brewing method video';
+        iframe.loading = 'lazy';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+        container.textContent = '';
+        container.appendChild(iframe);
+    });
+}
+
+// Contact form: same no-backend pattern as the newsletter form —
+// native validation runs first, then a confirmation replaces the form.
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('contactSuccess');
+    if (!form || !success) return;
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        form.reset();
+        form.hidden = true;
+        success.textContent = "Thanks — we'll get back to you soon.";
+        success.classList.add('is-visible');
+    });
+}
+
+// Mobile nav toggle: shows/hides the nav behind a hamburger button.
+// CSS does the actual showing/hiding off aria-expanded, so this only
+// needs to flip that attribute and close the menu after a link is used.
+function initNavToggle() {
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    nav.addEventListener('click', (event) => {
+        if (event.target.tagName === 'A') {
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
+
 initFlipCards();
 initPreferenceQuiz();
 initNewsletterForm();
 initRoastGuide();
 initScrollSpy();
 initScrollReveal();
+initVideoEmbeds();
+initContactForm();
+initNavToggle();

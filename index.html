@@ -31,11 +31,17 @@
     <!-- Header and navigation -->
     <header class="site-header">
       <div class="header-content">
-        <h1 class="site-logo">The Coffee Journal</h1>
+        <a href="index.html" class="site-logo-link"><h1 class="site-logo">The Coffee Journal</h1></a>
         <p class="site-tagline">A journey through the world of specialty coffee.</p>
       </div>
-        <nav class="main-nav" aria-label="Main navigation">
-            <ul>
+
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+            Menu
+        </button>
+
+        <nav class="main-nav" id="siteNav" aria-label="Main navigation">
+            <ul class="nav-list">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#origins">Origins</a></li>
                 <li><a href="#brewing">Brewing</a></li>
@@ -43,6 +49,11 @@
                 <li><a href="#tasting">The Tasting Room</a></li>
                 <li><a href="#quiz">Find Your Cup</a></li>
                 <li><a href="#about">About</a></li>
+            </ul>
+            <ul class="nav-list nav-list-pages">
+                <li><a href="brew-guides.html">Brew Guides</a></li>
+                <li><a href="journal.html">The Journal</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -187,7 +198,7 @@
 
             <div class="method-grid">
                 <article>
-                    <h4>Espresso</h4>
+                    <h4><a href="brew-guides.html#espresso">Espresso</a></h4>
                     <p>
                         A concentrated coffee beverage prepared
                         by forcing hot water through finely
@@ -196,7 +207,7 @@
                 </article>
 
                 <article>
-                    <h4>French Press</h4>
+                    <h4><a href="brew-guides.html#french-press">French Press</a></h4>
                     <p>
                         An immersion brewing method in which
                         coffee grounds steep in water before
@@ -205,7 +216,7 @@
                 </article>
 
                 <article>
-                    <h4>Pour-Over</h4>
+                    <h4><a href="brew-guides.html#pour-over">Pour-Over</a></h4>
                     <p>
                         A manual brewing technique where hot
                         water is poured over coffee grounds
@@ -214,7 +225,7 @@
                 </article>
 
                 <article>
-                    <h4>Moka Pot</h4>
+                    <h4><a href="brew-guides.html#moka-pot">Moka Pot</a></h4>
                     <p>
                         A stovetop brewer that pushes steam-
                         pressurized water up through a bed of
@@ -225,7 +236,7 @@
                 </article>
 
                 <article>
-                    <h4>Siphon</h4>
+                    <h4><a href="brew-guides.html#siphon">Siphon</a></h4>
                     <p>
                         A vapor-pressure brewing method using
                         two chambers heated over a flame. Water
@@ -236,7 +247,7 @@
                 </article>
 
                 <article>
-                    <h4>Cold Brew</h4>
+                    <h4><a href="brew-guides.html#cold-brew">Cold Brew</a></h4>
                     <p>
                         Coarse coffee grounds steeped in
                         room-temperature or cold water for

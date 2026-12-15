@@ -130,6 +130,10 @@ h1, h2, h3, h4 {
     text-align: center;
 }
 
+.site-logo-link {
+    display: inline-block;
+}
+
 .site-logo {
     font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: 600;
@@ -144,17 +148,96 @@ h1, h2, h3, h4 {
     text-transform: uppercase;
 }
 
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.25rem auto 0;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 0.25s ease, top 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle-icon {
+    position: relative;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle-icon::before {
+    top: -6px;
+}
+
+.nav-toggle-icon::after {
+    top: 6px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    background-color: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-toggle-icon,
+    .nav-toggle-icon::before,
+    .nav-toggle-icon::after {
+        transition: none;
+    }
+}
+
 .main-nav {
     margin-top: 2rem;
 }
 
-.main-nav ul {
+.nav-list {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 2rem;
     list-style: none;
+}
+
+.nav-list-pages {
+    margin-top: 0.75rem;
 }
 
 .main-nav a {
@@ -236,6 +319,21 @@ h1, h2, h3, h4 {
 .content-section ul {
     padding-left: 1.5rem;
     margin-bottom: 1.5rem;
+}
+
+.page-intro {
+    padding: var(--spacing-large) 0 var(--spacing-medium);
+    text-align: center;
+}
+
+.page-intro h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.page-intro p {
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 /* =========================================
@@ -757,7 +855,196 @@ ul.origin-grid {
 }
 
 /* =========================================
-   13. FOOTER
+   13. VIDEO EMBEDS
+   Used on the Brew Guides page. Shows a plain
+   placeholder until a real video ID is supplied
+   in the HTML; initVideoEmbeds() swaps it for an
+   iframe at runtime.
+========================================= */
+
+.video-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background-color: var(--color-sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-placeholder {
+    max-width: 80%;
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* =========================================
+   14. BREW GUIDES PAGE
+========================================= */
+
+.brew-guide {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding: var(--spacing-large) 0;
+    border-top: 1px solid var(--color-sand);
+}
+
+.brew-guide:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+#video-credit {
+    border-top: 1px solid var(--color-sand);
+}
+
+.brew-guide-text h3 {
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.brew-guide-text ol,
+.brew-guide-text ul {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.brew-guide-text li {
+    margin-bottom: 0.5rem;
+}
+
+.credit-link {
+    font-weight: bold;
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-sand);
+    text-underline-offset: 3px;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.credit-link:hover,
+.credit-link:focus-visible {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+/* =========================================
+   15. JOURNAL PAGE
+========================================= */
+
+.journal-article {
+    padding-bottom: var(--spacing-large);
+}
+
+.article-meta {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.journal-article h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.journal-article h3 {
+    font-size: 1.3rem;
+    margin: 2rem 0 0.75rem;
+}
+
+/* =========================================
+   16. CONTACT PAGE
+========================================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.contact-figure {
+    margin-bottom: 0;
+}
+
+figure.contact-figure img {
+    aspect-ratio: 2 / 3;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    margin-bottom: 1rem;
+}
+
+.contact-form label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: flex-start;
+    padding: 0.85rem 1.75rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: var(--color-accent);
+}
+
+.contact-success {
+    display: none;
+    font-weight: bold;
+}
+
+.contact-success.is-visible {
+    display: block;
+}
+
+/* =========================================
+   17. FOOTER
 ========================================= */
 
 footer {
@@ -769,7 +1056,7 @@ footer {
 }
 
 /* =========================================
-   14. RESPONSIVE DESIGN
+   18. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 900px) {
@@ -795,6 +1082,23 @@ footer {
     .roast-progress-labels {
         max-width: 280px;
         margin-inline: auto;
+    }
+
+    .brew-guide {
+        grid-template-columns: 1fr;
+    }
+
+    ul.origin-grid,
+    .tasting-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    figure.contact-figure img {
+        aspect-ratio: 16 / 9;
     }
 }
 
@@ -824,12 +1128,29 @@ footer {
         flex-direction: column;
     }
 
-    .main-nav ul {
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .main-nav {
+        display: none;
+        margin-top: 1rem;
+    }
+
+    .nav-toggle[aria-expanded="true"] + .main-nav {
+        display: block;
+    }
+
+    .nav-list,
+    .nav-list-pages {
+        flex-direction: column;
         gap: 1rem;
     }
 
-    .main-nav a {
-        font-size: 0.75rem;
+    .nav-list-pages {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-sand);
     }
 
     .main-content {
@@ -838,11 +1159,6 @@ footer {
 
     .content-section h2 {
         font-size: 2rem;
-    }
-
-    .origin-grid,
-    .tasting-grid {
-        grid-template-columns: 1fr;
     }
 
     .newsletter-section {
