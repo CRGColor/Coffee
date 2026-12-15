@@ -95,6 +95,8 @@ Accessibility and Progressive Enhancement
 • Every image carries a meaningful alt; decorative SVG parts are marked aria-hidden
 • The site reads and navigates with JavaScript disabled — the main content is visible and forms keep native validation, though there is no backend to receive them; the dynamic extras (card backs, roast switching, quiz results, videos) are unavailable
 
+
 Credits
+
 
 All six Brew Guides videos are from James Hoffmann's YouTube channel, credited directly on that page. Photography is landscape stock imagery per the site's original brief, aside from coffee-contact.jpg, used deliberately at its native portrait crop beside the Contact form.
