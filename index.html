@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Coffee Journal explores specialty coffee, its origins, brewing techniques and flavors.">
+
+    <meta property="og:title" content="The Coffee Journal">
+    <meta property="og:description" content="A journey through the world of specialty coffee.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/coffee-hero.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F4EFE6'/%3E%3Cpath d='M26 42h38v16a19 19 0 01-38 0z' fill='%238F6648'/%3E%3Cpath d='M64 46h6a9 9 0 010 18h-6' fill='none' stroke='%238F6648' stroke-width='5'/%3E%3Cpath d='M26 42h38' stroke='%2338291F' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/script.js" defer></script>
+
+    <title>The Coffee Journal | Explore the World of Coffee</title>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Header and navigation -->
+    <header class="site-header">
+      <div class="header-content">
+        <h1 class="site-logo">The Coffee Journal</h1>
+        <p class="site-tagline">A journey through the world of specialty coffee.</p>
+      </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#origins">Origins</a></li>
+                <li><a href="#brewing">Brewing</a></li>
+                <li><a href="#roasts">Roast Guide</a></li>
+                <li><a href="#tasting">The Tasting Room</a></li>
+                <li><a href="#quiz">Find Your Cup</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content" id="main-content">
+
+        <!-- Home section -->
+        <section id="home" class="hero-section">
+            <figure class="hero-figure">
+                <img src="images/coffee-hero.jpg"
+                     alt="Freshly brewed specialty coffee prepared using a pour-over method">
+                <figcaption>
+                    Every cup tells a story.
+                </figcaption>
+            </figure>
+
+            <span class="eyebrow">Featured Story</span>
+            <h2>Discover the Art of Coffee</h2>
+
+            <p>
+                Coffee is more than just a daily ritual.
+                Behind every cup lies a journey involving
+                agriculture, craftsmanship, science and culture.
+            </p>
+
+            <p>
+                Join us as we explore the fascinating world
+                of specialty coffee, from the farms where
+                coffee grows to the techniques used to
+                prepare the perfect cup.
+            </p>
+        </section>
+
+        <!-- Coffee origins section -->
+        <section id="origins" class="content-section">
+            <h2>From the Farm to Your Cup</h2>
+
+            <figure>
+                <img src="images/coffee-origins.jpg"
+                     alt="Coffee beans harvested from a coffee plant">
+                <figcaption>
+                    Coffee begins its journey on farms around the world.
+                </figcaption>
+            </figure>
+
+            <p>
+                Coffee is cultivated in tropical regions
+                around the world. Factors such as altitude,
+                climate, soil and processing methods influence
+                the characteristics of the final product.
+            </p>
+
+            <h3>Popular Coffee-Growing Regions</h3>
+
+            <ul class="origin-grid">
+                <li class="flip-card">
+                    <button type="button" class="flip-card-trigger" aria-pressed="false">
+                        <span class="flip-card-inner">
+                            <span class="flip-card-face flip-card-front">
+                                <strong>Ethiopia</strong>
+                                <span>Known for distinctive floral and fruity flavor profiles.</span>
+                                <span class="flip-card-hint">Tap for brew match ↻</span>
+                            </span>
+                            <span class="flip-card-face flip-card-back">
+                                <strong>Pour-Over</strong>
+                                <span>A slower, cleaner extraction lets the floral and fruity notes Ethiopian coffees are known for come through without getting muddied.</span>
+                            </span>
+                        </span>
+                    </button>
+                </li>
+
+                <li class="flip-card">
+                    <button type="button" class="flip-card-trigger" aria-pressed="false">
+                        <span class="flip-card-inner">
+                            <span class="flip-card-face flip-card-front">
+                                <strong>Colombia</strong>
+                                <span>Recognized for balanced coffees with diverse flavor characteristics.</span>
+                                <span class="flip-card-hint">Tap for brew match ↻</span>
+                            </span>
+                            <span class="flip-card-face flip-card-back">
+                                <strong>French Press</strong>
+                                <span>This balanced, versatile profile holds up well to immersion brewing, which rounds out the body and sweetness Colombian coffees are known for.</span>
+                            </span>
+                        </span>
+                    </button>
+                </li>
+
+                <li class="flip-card">
+                    <button type="button" class="flip-card-trigger" aria-pressed="false">
+                        <span class="flip-card-inner">
+                            <span class="flip-card-face flip-card-front">
+                                <strong>Brazil</strong>
+                                <span>One of the world's largest coffee producers, often associated with chocolate and nutty notes.</span>
+                                <span class="flip-card-hint">Tap for brew match ↻</span>
+                            </span>
+                            <span class="flip-card-face flip-card-back">
+                                <strong>Espresso</strong>
+                                <span>Low acidity and heavy chocolate-nut notes hold up well under pressure — a big reason so many espresso blends lean on Brazilian beans.</span>
+                            </span>
+                        </span>
+                    </button>
+                </li>
+
+                <li class="flip-card">
+                    <button type="button" class="flip-card-trigger" aria-pressed="false">
+                        <span class="flip-card-inner">
+                            <span class="flip-card-face flip-card-front">
+                                <strong>Mexico</strong>
+                                <span>Grown mainly in Chiapas, Oaxaca, Veracruz and Guerrero, yielding mild, well-balanced coffees with nutty, light chocolate character and low acidity.</span>
+                                <span class="flip-card-hint">Tap for brew match ↻</span>
+                            </span>
+                            <span class="flip-card-face flip-card-back">
+                                <strong>Moka Pot</strong>
+                                <span>Mild, nutty and low in acidity, these beans hold up nicely to a concentrated stovetop brew — the moka pot has long been a kitchen staple across Mexican households.</span>
+                            </span>
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Brewing methods section -->
+        <section id="brewing" class="content-section">
+            <h2>The Art of Brewing</h2>
+
+            <figure>
+                <img src="images/coffee-brewing.jpg"
+                     alt="Coffee being prepared using a pour-over dripper">
+                <figcaption>
+                    Different brewing methods create different experiences.
+                </figcaption>
+            </figure>
+
+            <p>
+                Brewing is the process of extracting soluble
+                compounds from ground coffee using water.
+                The method, grind size, water temperature
+                and brewing time all influence the result.
+            </p>
+
+            <h3>Explore Different Methods</h3>
+
+            <div class="method-grid">
+                <article>
+                    <h4>Espresso</h4>
+                    <p>
+                        A concentrated coffee beverage prepared
+                        by forcing hot water through finely
+                        ground coffee under pressure.
+                    </p>
+                </article>
+
+                <article>
+                    <h4>French Press</h4>
+                    <p>
+                        An immersion brewing method in which
+                        coffee grounds steep in water before
+                        being separated using a metal filter.
+                    </p>
+                </article>
+
+                <article>
+                    <h4>Pour-Over</h4>
+                    <p>
+                        A manual brewing technique where hot
+                        water is poured over coffee grounds
+                        through a filter.
+                    </p>
+                </article>
+
+                <article>
+                    <h4>Moka Pot</h4>
+                    <p>
+                        A stovetop brewer that pushes steam-
+                        pressurized water up through a bed of
+                        coffee, producing a strong, concentrated
+                        cup somewhere between espresso and
+                        drip coffee.
+                    </p>
+                </article>
+
+                <article>
+                    <h4>Siphon</h4>
+                    <p>
+                        A vapor-pressure brewing method using
+                        two chambers heated over a flame. Water
+                        rises into the upper chamber to brew
+                        with the grounds, then returns through
+                        a filter once the heat is removed.
+                    </p>
+                </article>
+
+                <article>
+                    <h4>Cold Brew</h4>
+                    <p>
+                        Coarse coffee grounds steeped in
+                        room-temperature or cold water for
+                        12 to 24 hours, producing a smooth,
+                        low-acid concentrate.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Roast guide section -->
+        <section id="roasts" class="content-section">
+            <h2>One Bean, Three Roasts</h2>
+
+            <p>
+                Roast level changes nearly everything about
+                how a coffee tastes. Pick a roast to see how
+                the bean itself changes along with it.
+            </p>
+
+            <div class="roast-guide">
+                <div class="roast-bean" data-roast="medium">
+                    <svg viewBox="0 0 220 260" role="img" aria-label="Illustration of a coffee bean that changes color and sheen with roast level">
+                        <defs>
+                            <radialGradient id="roastSheen" cx="35%" cy="30%" r="45%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+
+                        <g transform="rotate(-12 110 130)">
+                            <path class="bean-outline"
+                                d="M110,30
+                                   C150,30 185,70 185,130
+                                   C185,190 150,230 110,230
+                                   C70,230 35,190 35,130
+                                   C35,70 70,30 110,30 Z" />
+
+                            <ellipse class="bean-sheen" cx="80" cy="80" rx="38" ry="26" fill="url(#roastSheen)" />
+
+                            <path class="bean-wrinkle" d="M55,70 C65,85 60,100 70,112" />
+                            <path class="bean-wrinkle" d="M150,65 C145,82 155,96 148,110" />
+                            <path class="bean-wrinkle" d="M50,150 C62,160 58,175 68,188" />
+                            <path class="bean-wrinkle" d="M158,155 C150,166 158,178 150,190" />
+
+                            <path class="bean-crease"
+                                d="M110,45 C92,68 128,88 110,112 C92,136 128,156 110,180 C96,198 118,210 108,222" />
+                            <path class="bean-crease-highlight"
+                                d="M107,45 C89,68 125,88 107,112 C89,136 125,156 107,180 C93,198 115,210 105,222" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="roast-info">
+                    <div class="roast-picker" role="group" aria-label="Choose a roast level">
+                        <button type="button" class="roast-select" data-roast="light" aria-pressed="false">Light</button>
+                        <button type="button" class="roast-select" data-roast="medium" aria-pressed="true">Medium</button>
+                        <button type="button" class="roast-select" data-roast="dark" aria-pressed="false">Dark</button>
+                    </div>
+
+                    <div class="roast-progress-track">
+                        <div class="roast-progress-marker" id="roastMarker"></div>
+                    </div>
+                    <div class="roast-progress-labels">
+                        <span>First crack</span>
+                        <span>Second crack</span>
+                    </div>
+
+                    <h3 id="roastName">Medium Roast</h3>
+                    <p class="roast-temp" id="roastTemp">410–430°F · just past first crack</p>
+                    <p id="roastNote">
+                        Even caramel brown, surface still dry. Sweetness and
+                        acidity come into balance and body fills in — the
+                        middle ground most drip coffee and espresso sits in.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee tasting section -->
+        <section id="tasting" class="content-section">
+            <h2>The Tasting Room</h2>
+
+            <figure>
+                <img src="images/coffee-tasting.jpg"
+                     alt="Specialty coffee served in a cup for tasting">
+                <figcaption>
+                    Learning to recognize the characteristics of coffee.
+                </figcaption>
+            </figure>
+
+            <p>
+                Tasting coffee involves identifying its
+                aroma, acidity, sweetness, body and
+                overall flavor profile.
+            </p>
+
+            <h3>Understanding Flavor Notes</h3>
+
+            <dl class="tasting-grid">
+                <div class="flip-card">
+                    <dt>Acidity</dt>
+                    <dd>
+                        <button type="button" class="flip-card-trigger" aria-pressed="false">
+                            <span class="flip-card-inner">
+                                <span class="flip-card-face flip-card-front">
+                                    <span>A characteristic that contributes brightness and liveliness to coffee.</span>
+                                    <span class="flip-card-hint">Tap for an example ↻</span>
+                                </span>
+                                <span class="flip-card-face flip-card-back">
+                                    Look for it in washed Kenyan or Ethiopian coffees — a bright, citrus-like snap that lingers on the sides of your tongue.
+                                </span>
+                            </span>
+                        </button>
+                    </dd>
+                </div>
+
+                <div class="flip-card">
+                    <dt>Body</dt>
+                    <dd>
+                        <button type="button" class="flip-card-trigger" aria-pressed="false">
+                            <span class="flip-card-inner">
+                                <span class="flip-card-face flip-card-front">
+                                    <span>The perceived weight and texture of coffee in the mouth.</span>
+                                    <span class="flip-card-hint">Tap for an example ↻</span>
+                                </span>
+                                <span class="flip-card-face flip-card-back">
+                                    Sumatran coffees lean heavy and syrupy. A clean Kenyan AA feels lighter, closer to tea.
+                                </span>
+                            </span>
+                        </button>
+                    </dd>
+                </div>
+
+                <div class="flip-card">
+                    <dt>Aroma</dt>
+                    <dd>
+                        <button type="button" class="flip-card-trigger" aria-pressed="false">
+                            <span class="flip-card-inner">
+                                <span class="flip-card-face flip-card-front">
+                                    <span>The scents released by coffee, which contribute significantly to its overall sensory experience.</span>
+                                    <span class="flip-card-hint">Tap for an example ↻</span>
+                                </span>
+                                <span class="flip-card-face flip-card-back">
+                                    The first thing that hits you off a fresh grind — florals in a natural Ethiopian, toasted nuts in a Brazilian.
+                                </span>
+                            </span>
+                        </button>
+                    </dd>
+                </div>
+
+                <div class="flip-card">
+                    <dt>Sweetness</dt>
+                    <dd>
+                        <button type="button" class="flip-card-trigger" aria-pressed="false">
+                            <span class="flip-card-inner">
+                                <span class="flip-card-face flip-card-front">
+                                    <span>The pleasant sweet characteristics perceived in a cup of coffee.</span>
+                                    <span class="flip-card-hint">Tap for an example ↻</span>
+                                </span>
+                                <span class="flip-card-face flip-card-back">
+                                    Comes through clearest as the cup cools. Honey-processed Costa Ricans are a good example.
+                                </span>
+                            </span>
+                        </button>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Coffee preference quiz section -->
+        <section id="quiz" class="content-section">
+            <h2>Find Your Cup</h2>
+
+            <p>
+                Not sure where to start? Answer a few
+                quick questions and we'll point you
+                toward an origin and brewing method
+                worth trying.
+            </p>
+
+            <form id="quizForm" class="quiz-form" action="#" method="get">
+                <fieldset>
+                    <legend>What pulls you in first?</legend>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="flavor" value="bright" required> Floral and fruity brightness</label>
+                        <label><input type="radio" name="flavor" value="balanced" required> A clean, balanced cup</label>
+                        <label><input type="radio" name="flavor" value="bold" required> Deep chocolate and nutty richness</label>
+                        <label><input type="radio" name="flavor" value="mild" required> Something mild and easygoing</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>How do you like it to feel in the mouth?</legend>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="body" value="bright" required> Light and tea-like</label>
+                        <label><input type="radio" name="body" value="balanced" required> Smooth and round</label>
+                        <label><input type="radio" name="body" value="bold" required> Heavy and syrupy</label>
+                        <label><input type="radio" name="body" value="mild" required> Soft and gentle</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>What's your coffee ritual like?</legend>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="ritual" value="bright" required> A slow, deliberate pour</label>
+                        <label><input type="radio" name="ritual" value="balanced" required> A short wait is fine</label>
+                        <label><input type="radio" name="ritual" value="bold" required> Fast and concentrated</label>
+                        <label><input type="radio" name="ritual" value="mild" required> Whatever's easiest on a weekday morning</label>
+                    </div>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button type="submit">See My Match</button>
+                    <button type="reset">Start Over</button>
+                </div>
+            </form>
+
+            <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+        </section>
+
+        <!-- About section -->
+        <section id="about" class="content-section">
+            <h2>About The Coffee Journal</h2>
+
+            <p>
+                The Coffee Journal was created to share
+                knowledge and appreciation for specialty
+                coffee.
+            </p>
+
+            <p>
+                Our goal is to make coffee education
+                accessible, helping enthusiasts understand
+                the processes, techniques and details
+                that make every cup unique.
+            </p>
+        </section>
+
+        <!-- Newsletter section -->
+        <section id="newsletter" class="newsletter-section">
+            <h2>Stay in the Loop</h2>
+
+            <p>
+                Subscribe to receive coffee articles,
+                brewing tips and interesting discoveries.
+            </p>
+
+            <form action="#" method="get">
+                <label for="email">Your email address:</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 The Coffee Journal. All rights reserved.</p>
+        <p>Made with appreciation for every cup.</p>
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,851 @@
+
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+    --color-background: #F4EFE6;
+    --color-primary: #38291F;
+    --color-secondary: #8F6648;
+    --color-accent: #647058;
+    --color-sand: #D6C3A5;
+    --color-white: #FFFFFF;
+
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Karla', Arial, Helvetica, sans-serif;
+
+    --container-width: 1100px;
+
+    --spacing-small: 1rem;
+    --spacing-medium: 2rem;
+    --spacing-large: 4rem;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+
+    --shadow-sm: 0 1px 4px rgba(56, 41, 31, 0.1);
+    --shadow-md: 0 10px 28px rgba(56, 41, 31, 0.16);
+}
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 100;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 2rem 5%;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-sand);
+    text-align: center;
+}
+
+.site-logo {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.site-tagline {
+    margin-top: 0.5rem;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.main-nav {
+    margin-top: 2rem;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+}
+
+.main-nav a {
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.is-current {
+    color: var(--color-secondary);
+}
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.main-content {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.hero-section {
+    padding-bottom: var(--spacing-large);
+    text-align: center;
+}
+
+.hero-figure {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-bottom: 2.5rem;
+}
+
+.hero-figure img {
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+}
+
+.hero-figure figcaption {
+    max-width: 750px;
+    margin: 0.75rem auto 0;
+    padding: 0 1rem;
+}
+
+.hero-section h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 2rem;
+}
+
+.content-section {
+    padding: var(--spacing-large) 0;
+    border-top: 1px solid var(--color-sand);
+}
+
+.content-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.content-section h3 {
+    font-size: 1.7rem;
+    margin: 2rem 0 1rem;
+}
+
+.content-section h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.content-section p {
+    max-width: 750px;
+    margin-bottom: 1.25rem;
+}
+
+.content-section ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   5. IMAGES AND FIGURES
+========================================= */
+
+figure {
+    margin-bottom: 2rem;
+}
+
+figure:not(.hero-figure) img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* =========================================
+   6. FLIP CARDS
+   Shared by Origins and Tasting Room. Click/tap
+   flips the card; CSS reacts to the trigger's own
+   aria-pressed state, so no "active" class from JS
+   is needed on any ancestor.
+========================================= */
+
+.flip-card {
+    perspective: 1200px;
+}
+
+.flip-card-trigger {
+    display: block;
+    width: 100%;
+    height: 240px;
+    position: relative;
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+}
+
+.flip-card-trigger:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+}
+
+.flip-card-inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card-trigger[aria-pressed="true"] .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+}
+
+.flip-card-front {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-sand);
+}
+
+.flip-card-back {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    transform: rotateY(180deg);
+}
+
+.flip-card-trigger[aria-pressed="true"] .flip-card-front,
+.flip-card-trigger[aria-pressed="false"] .flip-card-back {
+    visibility: hidden;
+}
+
+.flip-card-hint {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-card-inner {
+        transition: none;
+    }
+
+    .flip-card-face {
+        transition: none;
+    }
+}
+
+/* =========================================
+   7. ORIGINS
+========================================= */
+
+ul.origin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.origin-grid .flip-card-back strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* =========================================
+   8. ARTICLES
+========================================= */
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+#brewing article {
+    padding: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#brewing article:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+#brewing article p {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   9. ROAST GUIDE
+========================================= */
+
+.roast-guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 900px;
+}
+
+.roast-bean {
+    display: flex;
+    justify-content: center;
+    --roast-light: #C9A06B;
+    --roast-medium: #8F6648;
+    --roast-dark: #2E2016;
+    --crease-light: #8C6239;
+    --crease-medium: #5C4028;
+    --crease-dark: #1C120B;
+}
+
+.roast-bean svg {
+    width: min(220px, 80%);
+    height: auto;
+    overflow: visible;
+}
+
+.roast-bean[data-roast="light"] {
+    --bean-fill: var(--roast-light);
+    --crease-fill: var(--crease-light);
+    --sheen-opacity: 0;
+    --wrinkle-opacity: 0.65;
+}
+
+.roast-bean[data-roast="medium"] {
+    --bean-fill: var(--roast-medium);
+    --crease-fill: var(--crease-medium);
+    --sheen-opacity: 0.15;
+    --wrinkle-opacity: 0.3;
+}
+
+.roast-bean[data-roast="dark"] {
+    --bean-fill: var(--roast-dark);
+    --crease-fill: var(--crease-dark);
+    --sheen-opacity: 0.55;
+    --wrinkle-opacity: 0;
+}
+
+.bean-outline {
+    fill: var(--bean-fill, var(--roast-medium));
+    stroke: color-mix(in srgb, var(--bean-fill, var(--roast-medium)) 70%, black);
+    stroke-width: 1.5;
+    transition: fill 0.5s ease, stroke 0.5s ease;
+}
+
+.bean-crease {
+    fill: none;
+    stroke: var(--crease-fill, var(--crease-medium));
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke 0.5s ease;
+}
+
+.bean-crease-highlight {
+    fill: none;
+    stroke: var(--color-white);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: 0.25;
+}
+
+.bean-wrinkle {
+    fill: none;
+    stroke: color-mix(in srgb, var(--crease-fill, var(--crease-medium)) 60%, transparent);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: var(--wrinkle-opacity, 0.6);
+    transition: opacity 0.5s ease;
+}
+
+.bean-sheen {
+    opacity: var(--sheen-opacity, 0);
+    transition: opacity 0.5s ease;
+}
+
+.roast-picker {
+    display: flex;
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.roast-select {
+    flex: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    padding: 0.7rem 0.5rem;
+    cursor: pointer;
+    border-right: 1px solid var(--color-sand);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.roast-select:last-child {
+    border-right: none;
+}
+
+.roast-select:hover {
+    background-color: rgba(143, 102, 72, 0.12);
+}
+
+.roast-select:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: -2px;
+}
+
+.roast-select[aria-pressed="true"] {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.roast-progress-track {
+    position: relative;
+    height: 6px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--roast-light), var(--roast-medium) 50%, var(--roast-dark));
+    margin-bottom: 0.5rem;
+}
+
+.roast-progress-marker {
+    position: absolute;
+    top: 50%;
+    left: var(--marker-pos, 50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-white);
+    border: 2px solid var(--color-primary);
+    transform: translate(-50%, -50%);
+    transition: left 0.5s ease;
+}
+
+.roast-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.roast-info h3 {
+    margin-bottom: 0.25rem;
+}
+
+.roast-temp {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+   10. TASTING NOTES
+========================================= */
+
+.tasting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+}
+
+.tasting-grid dt {
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+}
+
+.tasting-grid dd {
+    margin: 0;
+}
+
+/* =========================================
+   11. PREFERENCE QUIZ
+========================================= */
+
+.quiz-form fieldset {
+    border: none;
+    margin-bottom: 2rem;
+}
+
+.quiz-form legend {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    padding: 0;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.quiz-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.85rem;
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.25s ease;
+}
+
+.quiz-options label:hover {
+    border-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.quiz-options label:has(input:checked) {
+    border-color: var(--color-secondary);
+    background-color: rgba(143, 102, 72, 0.1);
+}
+
+.quiz-options input[type="radio"] {
+    margin-top: 0.25rem;
+    accent-color: var(--color-secondary);
+}
+
+.quiz-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.quiz-actions button {
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quiz-actions button[type="submit"] {
+    border: none;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    transition: background-color 0.3s ease;
+}
+
+.quiz-actions button[type="submit"]:hover {
+    background-color: var(--color-accent);
+}
+
+.quiz-actions button[type="reset"] {
+    background: none;
+    border: 1px solid var(--color-sand);
+    color: var(--color-primary);
+    transition: border-color 0.3s ease;
+}
+
+.quiz-actions button[type="reset"]:hover {
+    border-color: var(--color-secondary);
+}
+
+.quiz-result {
+    display: none;
+    margin-top: 2rem;
+    max-width: 750px;
+    padding: 1.25rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-left: 3px solid var(--color-secondary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: var(--shadow-sm);
+    font-size: 1.05rem;
+}
+
+.quiz-result.is-visible {
+    display: block;
+}
+
+/* =========================================
+   12. NEWSLETTER
+========================================= */
+
+.newsletter-section {
+    margin: var(--spacing-large) 0;
+    padding: 3rem 2rem;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    text-align: center;
+}
+
+.newsletter-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.newsletter-section p {
+    margin-bottom: 1.5rem;
+}
+
+.newsletter-section form {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.newsletter-section input {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    max-width: 320px;
+    width: 100%;
+}
+
+.newsletter-section button {
+    padding: 0.85rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.newsletter-section button:hover {
+    background-color: var(--color-accent);
+}
+
+.newsletter-success {
+    display: none;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.newsletter-section.is-submitted form {
+    display: none;
+}
+
+.newsletter-section.is-submitted .newsletter-success {
+    display: block;
+}
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+footer {
+    padding: 2rem;
+    border-top: 1px solid var(--color-sand);
+    text-align: center;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 11rem;
+    }
+
+    .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-figure img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .roast-guide {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .roast-progress-labels {
+        max-width: 280px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 9rem;
+    }
+
+    .site-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-figure img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+    }
+
+    .main-nav ul {
+        gap: 1rem;
+    }
+
+    .main-nav a {
+        font-size: 0.75rem;
+    }
+
+    .main-content {
+        padding: 0 1.25rem;
+    }
+
+    .content-section h2 {
+        font-size: 2rem;
+    }
+
+    .origin-grid,
+    .tasting-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-section {
+        padding: 2rem 1rem;
+    }
+}
