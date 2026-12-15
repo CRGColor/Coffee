@@ -19,6 +19,7 @@ Flip cards, Roast Guide, preference quiz, newsletter/contact confirmations, nav 
 4. Final polish
 In progress
 Typography upgrade, hero redesign, accessibility pass, multi-page expansion
+
 Site Map
 Four HTML files share one hand-duplicated header, nav and footer — no templating, no build step. index.html is a single-page cover; the other three are standalone pages reached from the nav's second row.
 Every page's nav links back to index.html's anchors; the Brewing section's method cards link straight into their matching Brew Guides entry.
